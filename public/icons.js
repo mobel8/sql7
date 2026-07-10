@@ -37,14 +37,15 @@ export function icon(name, size = 18) {
   return t.content.firstChild;
 }
 
-// Logo Trace : tuile arrondie + trace qui monte, point au bout.
+// Logo SQL7 : tuile arrondie + cylindre base de données + éclair.
 export function logo(size = 26) {
   const t = document.createElement('template');
   t.innerHTML = '<svg width="' + size + '" height="' + size + '" viewBox="0 0 32 32" fill="none" aria-hidden="true">'
-    + '<rect x="1" y="1" width="30" height="30" rx="8.5" fill="var(--accent)" opacity="0.14"/>'
+    + '<rect x="1" y="1" width="30" height="30" rx="8.5" fill="var(--accent)" opacity="0.12"/>'
     + '<rect x="1" y="1" width="30" height="30" rx="8.5" stroke="var(--accent)" stroke-opacity="0.35" stroke-width="1.4"/>'
-    + '<path d="M6.5 21.5l5-5.5 4 3.5 6.5-8" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'
-    + '<circle cx="23.5" cy="10.5" r="2.6" fill="var(--accent)"/>'
+    + '<ellipse cx="13" cy="9.5" rx="7" ry="3.2" stroke="var(--accent)" stroke-width="1.9"/>'
+    + '<path d="M6 9.5v6c0 1.77 3.13 3.2 7 3.2 1.02 0 2-.1 2.87-.28M6 15.5v6c0 1.77 3.13 3.2 7 3.2.62 0 1.23-.04 1.8-.11" stroke="var(--accent)" stroke-width="1.9" stroke-linecap="round"/>'
+    + '<path d="M25.5 13.5l-5 6.5h4l-2.5 5.5 6-7.5h-4z" fill="var(--flame)" stroke="var(--flame)" stroke-width="0.6" stroke-linejoin="round"/>'
     + '</svg>';
   return t.content.firstChild;
 }
