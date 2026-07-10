@@ -1,9 +1,10 @@
-# SQL7 — 7 jours vers le niveau senior
+# SQL7 — 7 jours vers le niveau senior (+ bonus entreprise)
 
-Bootcamp SQL local et intensif : 7 jours de cours, 90 exercices type entreprise
-exécutés dans un vrai moteur SQL (SQLite/WASM, embarqué), validation automatique
-par exécution, répétition espacée, et un examen final qui tranche : senior ou pas.
-Zéro dépendance npm, tout reste sur cette machine.
+Bootcamp SQL local et intensif : 7 jours de cours + un jour 8 « Data stack :
+BigQuery & dbt », 98 exercices type entreprise exécutés dans un vrai moteur SQL
+(SQLite/WASM, embarqué) plus 8 transpositions BigQuery/dbt auto-évaluées,
+validation automatique par exécution, répétition espacée, et un examen final
+qui tranche : senior ou pas. Zéro dépendance npm, tout reste sur cette machine.
 
 ## Lancer
 
@@ -31,6 +32,14 @@ Variables : `SQL7_PORT` (défaut 47622), `SQL7_DATA` (défaut `D:\sql7\data`).
 | 5 | Modéliser & modifier | DDL/contraintes, transactions, UPSERT, vues |
 | 6 | Performance | plans d'exécution, index, sargabilité, patterns d'accès |
 | 7 | Synthèse expert | funnel/rétention/cohortes, pivot, JSON + examen final |
+| 8 (bonus) | Data stack : BigQuery & dbt | dialecte GoogleSQL, UNNEST/QUALIFY, partitions/coûts ; dbt : modèles, ref(), tests, materializations, structure pro |
+
+Le jour 8 est le pont vers l'entreprise : quiz validés comme le reste (SRS),
+exercices de **transposition** (la requête du programme, exécutable et vérifiée,
+à réécrire en BigQuery puis comparer à la référence point par point) et rédaction
+dbt (modèle + schema.yml). Pas d'exécution BigQuery locale, c'est assumé : la
+pratique réelle passe par le bac à sable BigQuery gratuit (1 Tio de requêtes/mois,
+sans carte) et dbt Core + DuckDB en local (voir Ressources).
 
 Chaque module : **pré-test** (effet de test) → **leçon** dense → **quiz** à feedback
 expliqué → **exercices** gradués (intermédiaire → expert) → encart **Feynman**.

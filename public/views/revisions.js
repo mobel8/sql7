@@ -2,7 +2,7 @@
 import { h, plur } from '../ui.js';
 import { icon } from '../icons.js';
 import * as L from '../logic.js';
-import { getState, apply, todayK, go } from '../app.js';
+import { getState, apply, todayK, go, suspendRender } from '../app.js';
 import { CARTES, EXOS_ENTRAINEMENT, MODULE_BY_ID } from '../content/index.js';
 import { quizCard, badgesExo } from '../widgets.js';
 
@@ -43,7 +43,7 @@ export function renderRevisions(root) {
       wrap.append(h('div', { class: 'muted', style: { fontSize: '11.5px', marginBottom: '5px', fontWeight: 600 } },
         'J' + c.jour + ' · ' + (m ? m.titre : '')));
       wrap.append(quizCard(c, s, (correct) => {
-        apply({ type: 'quiz.answer', cardId: c.id, correct, today: tk });
+        suspendRender(() => apply({ type: 'quiz.answer', cardId: c.id, correct, today: tk }));
       }));
       stack.append(wrap);
     }

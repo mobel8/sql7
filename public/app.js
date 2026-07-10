@@ -187,14 +187,15 @@ function renderSidebar() {
   clear(sidebarEl).append(
     h('div', 'brand', logo(26), 'SQL7'),
     navBtn('accueil', 'sun', 'Accueil'),
-    h('div', 'side-group', 'Plan 7 jours'),
+    h('div', 'side-group', 'Le plan'),
     ...JOURS.map((j) => {
       const pct = avancementJour(j.n);
       return h('button', {
         class: 'side-day' + (r.name === 'jour' && Number(r.arg) === j.n ? ' active' : '') + (pct >= 0.999 ? ' done' : ''),
         onclick: () => go('jour/' + j.n),
+        title: j.bonus ? 'Bonus entreprise (après le jour 7)' : 'Jour ' + j.n,
       },
-        h('span', 'sd-n', pct >= 0.999 ? '✓' : String(j.n)),
+        h('span', 'sd-n', pct >= 0.999 ? '✓' : (j.bonus ? '+' : String(j.n))),
         h('span', 'sd-t', j.titre),
         h('span', 'sd-pct', j.n === jr && pct < 0.999 ? '●' : Math.round(pct * 100) + '%'),
       );
@@ -228,7 +229,7 @@ document.addEventListener('keydown', (e) => {
   const t = e.target;
   const typing = t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable);
   if (typing || e.ctrlKey || e.metaKey || e.altKey) return;
-  if (/^[1-7]$/.test(e.key)) go('jour/' + e.key);
+  if (/^[1-8]$/.test(e.key)) go('jour/' + e.key);
   else if (e.key === 'a' || e.key === 'A') go('accueil');
   else if (e.key === 'r' || e.key === 'R') go('revisions');
   else if (e.key === 'l' || e.key === 'L') go('lab');

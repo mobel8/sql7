@@ -7,7 +7,7 @@ import { JOURS, exosDuModule, BOSS_DU_JOUR, EXO_BY_ID } from '../content/index.j
 import { ring, badgesExo } from '../widgets.js';
 
 export function renderJour(root, arg) {
-  const n = Math.max(1, Math.min(7, Number(arg) || 1));
+  const n = Math.max(1, Math.min(JOURS.length, Number(arg) || 1));
   const jour = JOURS[n - 1];
   const s = getState();
 
@@ -20,7 +20,7 @@ export function renderJour(root, arg) {
       h('div', 'sub', jour.pitch)),
     h('div', 'row',
       n > 1 ? h('button', { class: 'btn btn-ghost btn-sm', onclick: () => go('jour/' + (n - 1)) }, '← Jour ' + (n - 1)) : null,
-      n < 7 ? h('button', { class: 'btn btn-ghost btn-sm', onclick: () => go('jour/' + (n + 1)) }, 'Jour ' + (n + 1), icon('chevronR', 14)) : null,
+      n < JOURS.length ? h('button', { class: 'btn btn-ghost btn-sm', onclick: () => go('jour/' + (n + 1)) }, 'Jour ' + (n + 1), icon('chevronR', 14)) : null,
     ),
   ));
 
@@ -28,7 +28,9 @@ export function renderJour(root, arg) {
     h('span', 'kpi', h('b', null, String(jour.modules.length)), ' modules'),
     h('span', 'kpi', h('b', null, '~' + Math.round(totalMin / 60 * 10) / 10 + ' h'), ' de cours'),
     h('span', 'kpi', h('b', null, String(nbExos)), ' exercices'),
-    h('span', 'kpi', 'bootcamp : compte ', h('b', null, '6 à 9 h'), ' avec les exercices'),
+    jour.bonus
+      ? h('span', 'kpi', h('b', null, 'bonus entreprise'), ' : quiz validés + transpositions auto-évaluées')
+      : h('span', 'kpi', 'bootcamp : compte ', h('b', null, '6 à 9 h'), ' avec les exercices'),
   ));
 
   /* ---------- modules ---------- */

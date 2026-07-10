@@ -21,7 +21,7 @@ export function renderOnboarding(root) {
         h('p', 'lead', '7 jours de bootcamp intensif : d’intermédiaire à niveau senior, prouvé par un examen final.')),
       h('div', { class: 'onboard-form', style: { gap: '16px' } },
         h('div', 'chip-row',
-          h('span', 'chip', JOURS.length + ' jours'),
+          h('span', 'chip', '7 jours + bonus entreprise'),
           h('span', 'chip', JOURS.reduce((n, j) => n + j.modules.length, 0) + ' modules'),
           h('span', 'chip', nbExos + ' exercices réels'),
           h('span', 'chip', CARTES.length + ' cartes de rappel'),

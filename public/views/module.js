@@ -2,7 +2,7 @@
 import { h, toast, plur } from '../ui.js';
 import { icon } from '../icons.js';
 import * as L from '../logic.js';
-import { getState, apply, todayK, go } from '../app.js';
+import { getState, apply, todayK, go, suspendRender } from '../app.js';
 import { MODULES, MODULE_BY_ID, CARTES, exosDuModule, NOTIONS, JOURS } from '../content/index.js';
 import { renderLesson, quizCard, badgesExo, ring } from '../widgets.js';
 
@@ -38,7 +38,7 @@ export function renderModule(root, moduleId) {
     const stack = h('div', 'stack');
     for (const c of preNonVus) {
       stack.append(quizCard(c, s, (correct) => {
-        apply({ type: 'quiz.answer', cardId: c.id, correct, today: tk });
+        suspendRender(() => apply({ type: 'quiz.answer', cardId: c.id, correct, today: tk }));
       }));
     }
     box.append(stack);
@@ -71,7 +71,7 @@ export function renderModule(root, moduleId) {
     const stack = h('div', 'stack');
     for (const c of quiz) {
       stack.append(quizCard(c, s, (correct) => {
-        apply({ type: 'quiz.answer', cardId: c.id, correct, today: tk });
+        suspendRender(() => apply({ type: 'quiz.answer', cardId: c.id, correct, today: tk }));
       }));
     }
     box.append(stack);

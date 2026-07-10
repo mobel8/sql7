@@ -76,6 +76,23 @@ await engine.ready();
 
 for (const e of EXOS) {
   const type = (e.check && e.check.type) || 'select';
+
+  // Type « compare » (jour 8) : pas d'exécution BigQuery/dbt — on prouve la
+  // structure (référence + checklist + indices) et que la requête d'ORIGINE
+  // (sqliteRef), elle, s'exécute vraiment et renvoie des lignes.
+  if (type === 'compare') {
+    if (!e.solution || e.solution.length < 40) fail(e.id + ' : référence de comparaison trop courte');
+    if (!Array.isArray(e.points) || e.points.length < 3) fail(e.id + ' : checklist « points » insuffisante (min 3)');
+    if (e.sqliteRef) {
+      const r = await engine.runFree(e.dataset, e.sqliteRef);
+      if (!r.ok) { fail(e.id + ' : la requête d’origine (sqliteRef) échoue — ' + r.error); continue; }
+      const last = r.resultats[r.resultats.length - 1];
+      if (!last || !last.rows.length) { fail(e.id + ' : la requête d’origine renvoie un résultat vide'); continue; }
+    }
+    ok();
+    continue;
+  }
+
   try {
     const res = await engine.runExercise(e, e.solution);
     if (!res.ok) { fail(e.id + ' : la SOLUTION ne valide pas son check — ' + (res.error || res.reason)); continue; }

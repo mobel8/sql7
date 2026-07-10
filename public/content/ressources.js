@@ -31,6 +31,17 @@ export const RESSOURCES = [
     ],
   },
   {
+    cat: 'BigQuery & dbt (jour 8)',
+    items: [
+      { nom: 'BigQuery sandbox (gratuit, sans carte)', url: 'https://cloud.google.com/bigquery/docs/sandbox', niveau: 'pratique', desc: '10 Gio de stockage + 1 Tio de requêtes par mois, sans carte bancaire : LE terrain d’entraînement du jour 8. Charge un CSV et rejoue les transpositions en vrai.' },
+      { nom: 'Doc GoogleSQL (syntaxe BigQuery)', url: 'https://cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax', niveau: 'référence', desc: 'La référence du dialecte : QUALIFY, UNNEST, fonctions de dates, ARRAY/STRUCT. À garder ouverte pendant les exercices de transposition.' },
+      { nom: 'Partitionnement & clustering (doc officielle)', url: 'https://cloud.google.com/bigquery/docs/partitioned-tables', niveau: 'avancé', desc: 'Le chapitre coûts/performance du jour 8 en version exhaustive : types de partitions, élagage, require_partition_filter.' },
+      { nom: 'dbt : documentation officielle', url: 'https://docs.getdbt.com/docs/introduction', niveau: 'référence', desc: 'Modèles, ref(), tests, materializations : la doc est excellente et suffit pour démarrer sérieusement après le jour 8.' },
+      { nom: 'dbt Core + DuckDB (adaptateur)', url: 'https://github.com/duckdb/dbt-duckdb', niveau: 'pratique', desc: 'pip install dbt-duckdb : un vrai projet dbt en local, léger (parfait pour 7 Go de RAM), sans cloud. Le combo d’entraînement analytics engineer.' },
+      { nom: 'Cours officiel dbt Fundamentals (gratuit)', url: 'https://learn.getdbt.com/', niveau: 'inter', desc: 'Le parcours vidéo officiel (~5 h) : refait le jour 8 côté pratique guidée, certificat inclus — un plus sur le CV.' },
+    ],
+  },
+  {
     cat: 'Style, modélisation, culture',
     items: [
       { nom: 'SQL Style Guide (Simon Holywell)', url: 'https://www.sqlstyle.guide/', niveau: 'tous', desc: 'Conventions de lisibilité (casse, alias, indentation). Un senior se reconnaît aussi à un SQL propre en revue.' },
